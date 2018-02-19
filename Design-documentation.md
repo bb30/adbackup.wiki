@@ -1,15 +1,16 @@
-# Structure
-* Abstract
-* idee für projekt
+# Structure (FIXME remove subpoints from structure once done)
+* [Abstract](#abstract)
+* [Project Idea](#project-idea)
   * alternativen erwähnen -> warum trotzdem selbst geschrieben
-* projekt aufbau / design
+* [Design / Structure](#design-/-structure)
   * dependencies 
   * wo befindet sich welche funktionalität
   * funktionalität (und gedanken dazu)
-* tests (& CI schwierigkeiten)
-* schwierigkeiten bei umsetzung
+* [Tests & CI](#tests-&-ci)
+  * probleme mit emulator auf CI plattformen
+* [Difficulties and Limitations](#difficulties-and-limitations)
   * experimental branch -> nicht auf cargo, aber programmiert
-* abschließende gedanken
+* [Conclusion](#conclusion)
 
 # Abstract
 This project was developed was develop by [Julian Raufelder](https://www.github.com/SailReal) and [Jonas Reinwald](https://www.github.com/DonatJR) as an assignment in the context of the lecture [PiR (Programmieren in Rust - Programming in Rust)](https://moodle.htwg-konstanz.de/moodle/course/info.php?id=3159&lang=en "course summary"), held by [Professor Mächtel](https://www.htwg-konstanz.de/en/the-university/departments/computer-science/orga/professoren/maechtel/) at the [University of Applied Science in Constance](https://www.htwg-konstanz.de/en/). The goal was to give students the chance to get a better understanding of a new programming language (Rust) and to help them understand how to collaboratively work on an open source team project.
@@ -20,6 +21,11 @@ A packaged version of this code can be found on [crates.io](https://crates.io/cr
 
 # Project Idea
 # Design / Structure
+## Dependencies
+* [clap](https://github.com/kbknapp/clap-rs)
+* [failure](https://github.com/withoutboats/failure)
+* [fern](https://github.com/daboross/fern)
+* [rusqlite](https://github.com/jgallagher/rusqlite)
 # Tests & CI
 # Difficulties and Limitations
 ## General
