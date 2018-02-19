@@ -2,11 +2,11 @@
 * [Abstract](#abstract)
 * [Project Idea](#project-idea)
   * alternativen erwähnen -> warum trotzdem selbst geschrieben
-* [Design / Structure](#design-/-structure)
+* [Design / Structure](#design--structure)
   * dependencies 
   * wo befindet sich welche funktionalität
   * funktionalität (und gedanken dazu)
-* [Tests & CI](#tests-&-ci)
+* [Tests & CI](#tests--ci)
   * probleme mit emulator auf CI plattformen
 * [Difficulties and Limitations](#difficulties-and-limitations)
   * experimental branch -> nicht auf cargo, aber programmiert
