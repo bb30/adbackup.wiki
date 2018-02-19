@@ -16,8 +16,21 @@ This project was developed was develop by [Julian Raufelder](https://www.github.
 
 This repository aims to provide a cross-plattform backup solution for android phones with a small (and in the future hopefully growing) but robust set of features for the rust community. Meanwhile, the goal of this wiki page is to provide insight into the design thoughts, the development process and the difficulties we were having along the way.
 
+A packaged version of this code can be found on [crates.io](https://crates.io/crates/adbackup).
+
 # Project Idea
 # Design / Structure
 # Tests & CI
 # Difficulties and Limitations
+## General
+## Experimental branch
+A good backup solution has to provide incremental backups. We wanted to implement this feature from the get-go, but a few rather unfortunate issues encountered during development prevented us from doing so:
+
+1. The backup created by android phones / adb is encrypted by a encryption mechanism for which we need a respective decryption method. We could not find a fitting rust crypto crate which handles this singlehandedly (but the [ring crate](https://github.com/briansmith/ring) might soon be able to). This forced us to rely on a third party java tool, the [Android Backup Extractor](https://github.com/nelenkov/android-backup-extractor/), to handle the decryption of the backup, which in turn meant potential users would have to download or build an executable of the extractor and also download the [Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) if they were not yet running Java 9. 
+1. Once decrypted an android backup is basically a tar-archive. To extract these archives we wanted to use the [tar-rs create](https://github.com/alexcrichton/tar-rs). Unfortunately, the android archives could contain files with file names which are not valid for every operating system `adbackup` is intended to run on (e.g. `:` on Windows). This results in a few non-extractable files for every backup and in turn could lead to corrupted data when restoring the (incomplete) backup if these files were essential for certain apps or the entire system to run.
+To circumvent this in the future we either need to find a crate which can replace / map invalid file name characters when extracting files from archives or request / implement this feature in the `tar-rs` crate.
+
+On its own, the first issue would be bad enough, but combined with the second, more severe point we could not in good conscience publish the crate with the incremental backup feature enabled. As a compromise and because we didn't just want to delete code which could become useful in the near future we decided to create an `experimental-features`-branch (https://github.com/DonatJR/adbackup/tree/experimental-features).
+
+We intend to run this branch in parallel with `develop` and host all as of yet unstable features / code snippets on or under it.
 # Conclusion
