@@ -1,12 +1,3 @@
-# Structure
-* [Abstract](#abstract)
-* [Project Idea](#project-idea)
-* [Design / Structure](#design--structure)
-* [Tests & CI](#tests--ci)
-* [Deployment](#deployment)
-* [Difficulties and Limitations](#difficulties-and-limitations)
-* [Conclusion](#conclusion)
-
 # Abstract
 This project was develop by [Julian Raufelder](https://www.github.com/SailReal) and [Jonas Reinwald](https://www.github.com/DonatJR) as an assignment in the context of the lecture [PiR (Programmieren in Rust - Programming in Rust)](https://moodle.htwg-konstanz.de/moodle/course/info.php?id=3159&lang=en "course summary"), held by [Professor Mächtel](https://www.htwg-konstanz.de/en/the-university/departments/computer-science/orga/professoren/maechtel/) at the [University of Applied Science in Constance](https://www.htwg-konstanz.de/en/). The goal was to give students the chance to get a better understanding of a new programming language (Rust) and to help them understand how to collaboratively work on an open source team project.
 
@@ -42,7 +33,7 @@ The module part is where most of the work went into, it currently (v0.5.0) has t
 
 ## Dependencies
 * [clap](https://github.com/kbknapp/clap-rs): Used for specifying and handling all command line parameters.
-* [failure](https://github.com/withoutboats/failure): 
+* [failure](https://github.com/withoutboats/failure): Brings strong error management strategies. Because we are using a lot of different other crates and they all bring different error-types with them and we also created a few, an error-management crate is essential.
 * [fern](https://github.com/daboross/fern): A logging framework which we have configured to log to a file when being used as a dependency of another rust project and to the console (stdout) when being invoked from our cli tool.
 * [rusqlite](https://github.com/jgallagher/rusqlite): Rustqlite offers bindings for SQLite (with an instance of a native SQLite client already bundled within). We use it to store complete backups (and in the future single files) in a SQLite database for easier access and centralized safekeeping of all data. 
 
