@@ -8,6 +8,7 @@
   * funktionalität (und gedanken dazu)
 * [Tests & CI](#tests--ci)
   * probleme mit emulator auf CI plattformen
+* Deployment
 * [Difficulties and Limitations](#difficulties-and-limitations)
   * experimental branch -> nicht auf cargo, aber programmiert
 * [Conclusion](#conclusion)
@@ -27,6 +28,18 @@ A packaged version of this code can be found on [crates.io](https://crates.io/cr
 * [fern](https://github.com/daboross/fern)
 * [rusqlite](https://github.com/jgallagher/rusqlite)
 # Tests & CI
+Especially a backup suite have to to be as reliable as possible. A high test coverage is essential to proof the quality of the code. With this mindset we started developing `adbackup`, put on Travis (Linux & macOS) and Appveyour (Windows) for continuous integration to build the program and to execute our tests on every commit.  
+The main idea was it to split our tests into three different categories: 
+* unit: directly in the source file. Used to test unit based the functions
+* blackbox: Tests are placed in a separate file. Using rusts `Command` API to execute the possible commands of `adbackup` and check the results.
+
+## Current problems with an emulator on Travis and Appveyor
+Later we found the following limitation of our CIs documented in https://github.com/DonatJR/adbackup/issues/20: 
+> At the moment it is not possible to start an android emulator on appveyor in general and on Travis only, if the project target is Android. On the other side, travis doesn't support multy targets right now so if we choose android, we can not build rust applications.
+It is realy sad that it is not possible with this setting, to execute all adbackup commands and check the results withoud having an Android device on the server side.
+
+# Deployment
+
 # Difficulties and Limitations
 ## General
 ## Experimental branch
