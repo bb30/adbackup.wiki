@@ -13,9 +13,16 @@ This project was develop by [Julian Raufelder](https://www.github.com/SailReal) 
 
 This repository aims to provide a cross-plattform backup solution for android phones with a small (and in the future hopefully growing) but robust set of features for the rust community. Meanwhile, the goal of this wiki page is to provide insight into the design thoughts, the development process and the difficulties we were having along the way.
 
-A packaged version of this code can be found on [![Crates.io](https://img.shields.io/crates/v/adbackup.svg)](https://crates.io/crates/adbackup).
+A packaged version of this code can be found on [crates.io](https://crates.io/crates/adbackup).
 
 # Project Idea
+The main reason why we started developing `adbackup` is, that we are using android phones and really like to backing up our stuff but in the android area, we didn't find any tool, that fits our requirements:
+* recoveries: e.g. [TWRP](https://twrp.me/about/) but they doesn't have the ability to backup data storage. Furthermore installing a recovery to make backups isn't that convenient, especially for the community.
+* android apps: There are a few android apps e.g. [Titanium Backup](https://play.google.com/store/apps/details?id=com.keramidas.TitaniumBackup&hl=de) but they are all running in it's own sandbox. Such an app can only backup its own content and the shared stuff like photos etc (without root access). Rooting the phone for creating backups is for the most people in the community not imaginable.
+* adb: using `adb` directly is kind a hassle. There are a few scripts or simple tools out (Windows only) e.g. [Ultimate Backup Tool](http://www.chip.de/downloads/Ultimate-Backup-Tool_57371685.html) which can create backups but the data management behind like incremental backups etc. isn't implemented.
+
+So we decided to write our own MIT-licensed incremental backup tool using `adb` and the simple backup mechanism of android. Furthermore we are willing to provide a side-channel for pulling or pushing (optional transparently without inserting the data to the backup database) directories directly from or to the android device.
+
 # Design / Structure
 The crate has several features which can be invoked either programmatically or by specifying the respective keywords when using the cli tool. This also reveals the first notable design decision: We split our work into a module / library part and a cli part. The cli part is a thin wrapper around our module - it basically only handles user interaction on the console (parsing params, printing help, ...) and uses the module part itself to carry out any real work. There are a few reasons for providing not just the module but also the cli wrapper:
 * Users can start using the crate quickly and test out features before integrating it into their own work
