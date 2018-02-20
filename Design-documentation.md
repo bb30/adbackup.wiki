@@ -12,7 +12,7 @@ This project was develop by [Julian Raufelder](https://www.github.com/SailReal) 
 
 This repository aims to provide a cross-plattform backup solution for android phones with a small (and in the future hopefully growing) but robust set of features for the rust community. Meanwhile, the goal of this wiki page is to provide insight into the design thoughts, the development process and the difficulties we were having along the way.
 
-A packaged version of this code can be found on [![Crates.io](https://crates.io/crates/adbackup). More information about the usage can be found in the [readme](https://github.com/DonatJR/adbackup/blob/master/README.md).
+A packaged version of this code can be found on [Crates.io](https://crates.io/crates/adbackup). More information about the usage can be found in the [readme](https://github.com/DonatJR/adbackup/blob/master/README.md).
 
 # Project Idea
 The main reason why we started developing `adbackup` is, that we are using android phones and really like to backing up our stuff but in the android area, we didn't find any tool, that fits our requirements:
