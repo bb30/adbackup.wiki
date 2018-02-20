@@ -19,9 +19,9 @@ The crate has several features which can be invoked either programmatically or b
 * People without programming experience (i.e. people wo would not be able to use the module part of the crate) should be able to benefit from our work
 * Implementing it as a thin wrapper is a good test for our module API and gives us valuable feedback (shortcomings, awkward usage) about it
 
-The module part is where most of the work went into, it currently (v0.5.0) has the following sub-modules / features:
+The module part is where most of the work went into, it currently (v0.5.x) has the following sub-modules / features:
 * adb_command: Building and executing calls to `adb`, the tool used to interact with the Android phone(s).
-* backup: Building and executing backup commands (full backup with apps and optionally their apks, shared storaage, and system apps or just individual apps) and getting a list of apps installed on a phone is done here. Uses adb_command.
+* backup: Building and executing backup commands (full backup with apps and optionally their apks, shared storage, and system apps or just individual apps) and getting a list of apps installed on a phone is done here. Uses adb_command.
 * database 
   * management: Handles connections with device specific databases and the insertion / retrieval of data. 
   * migration: Used to ensure our databases are in a valid state (have the correct version) and to migrate databases from an older version to the current one.
@@ -29,7 +29,7 @@ The module part is where most of the work went into, it currently (v0.5.0) has t
 * file_transfer: Can pull or push single files and directories from / to a device. Uses adb_command.
 * lib: Central API interface of the module. Uses all other sub-modules listed here and evaluates their return values / potential errors.
 * logging: Configuration for the logging mechanism. Used at the initialization of the module.
-* restore: Counterpart to `backup`, restores Android backups to the device. Used adb_command.
+* restore: Counterpart to `backup`, restores Android backups to the device. Uses adb_command.
 
 ## Dependencies
 * [clap](https://github.com/kbknapp/clap-rs): Used for specifying and handling all command line parameters.
@@ -49,7 +49,7 @@ While developing `adbackup`, we came across a problem using Travis and Appveyor 
 > At the moment it is not possible to start an Android emulator on Appveyor in general and on Travis only if the project target is Android. On the other hand, Travis doesn't support multi-targets right now so if we choose Android as the target, we can not build rust applications.
 It is really sad that it is not possible to execute all adbackup commands and check the results with this setup without having an Android device on the server (CI) side.
 
-We decided to write unit tests for functions where no emulator is involved or where we can mock the response/data from the device. For all other tests which depend on an Android devices, we created an issue to periodically check if Travis and Appveyor will fix the limitations and as soon as that happens, we will tighten up the missing tests: https://github.com/DonatJR/adbackup/issues/20
+We decided to write unit tests for functions where no emulator is involved or where we can mock the response/data from the device. For all other tests which depend on an Android devices, we created an issue to periodically check if Travis and Appveyor will fix the limitations and as soon as that happens, we will tighten up the missing tests: [#20](https://github.com/DonatJR/adbackup/issues/20)
 
 # Deployment
 `adbackup` is available on [crates.io](https://crates.io/crates/adbackup) and as soon as we have a first release version [1.0.0](https://github.com/DonatJR/adbackup/milestone/2), we will host the binaries for each version and operation system in this repository on github: [releases](https://github.com/DonatJR/adbackup/releases)
@@ -69,7 +69,7 @@ We intend to run this branch in parallel with `develop` and host all as of yet u
 # Review
 The development process was fun and insightful and provided us with a lot of experience of both rust and the design of a library / crate. The latter is especially true, as we invested a lot of time into thinking about our technical design & its implementation and into the research required for arriving at a (hopefully) sound result.
 
-There were a few struggles with the rust compiler as it is so, so strict about allowing just about anything, but we still see this as a good thing as it always results in a better product in the end.
+There were a few struggles while writing code as the rust compiler is uncharacteristically strict, but we still see this as a good thing as it always results in a better product in the end.
 
 The fact there is such a big setup process required to use `adbackup` is something we don't like at all but which cannot be helped in the current Android ecosystem. We will try to improve this or find workarounds to get users started even faster.
 
