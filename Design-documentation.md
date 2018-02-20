@@ -3,14 +3,9 @@
 * [Project Idea](#project-idea)
   * alternativen erwähnen -> warum trotzdem selbst geschrieben
 * [Design / Structure](#design--structure)
-  * dependencies 
-  * wo befindet sich welche funktionalität
-  * funktionalität (und gedanken dazu)
 * [Tests & CI](#tests--ci)
-  * probleme mit emulator auf CI plattformen
-* Deployment
+* [Deployment](#deployment)
 * [Difficulties and Limitations](#difficulties-and-limitations)
-  * experimental branch -> nicht auf cargo, aber programmiert
 * [Conclusion](#conclusion)
 
 # Abstract
@@ -22,11 +17,29 @@ A packaged version of this code can be found on [![Crates.io](https://img.shield
 
 # Project Idea
 # Design / Structure
+The crate has several features which can be invoked either programmatically or by specifying the respective keywords when using the cli tool. This also reveals the first notable design decision: We split our work into a module / library part and a cli part. The cli part is a thin wrapper around our module - it basically only handles user interaction on the console (parsing params, printing help, ...) and uses the module part itself to carry out any real work. There are a few reasons for providing not just the module but also the cli wrapper:
+* Users can start using the crate quickly and test out features before integrating it into their own work
+* People without programming experience (i.e. people wo would not be able to use the module part of the crate) should be able to benefit from our work
+* Implementing it as a thin wrapper is a good test for our module API and gives us valuable feedback (shortcomings, awkward usage) about it
+
+The module part is where most of the work went into, it currently (v0.5.0) has the following sub-modules / features:
+* adb_command: Building and executing calls to `adb`, the tool used to interact with the android phone(s).
+* backup: Building and executing backup commands (full backup with apps and optionally their apks, shared storaage, and system apps or just individual apps) and getting a list of apps installed on a phone is done here. Uses adb_command.
+* database 
+  * management: Handles connections with device specific databases and the insertion / retrieval of data. 
+  * migration: Used to ensure our databases are in a valid state (have the correct version) and to migrate databases from an older version to the current one.
+* devices: Generates a list of all attached android devices and information about them. Uses adb_command.
+* file_transfer: Can pull or push single files from / to a device. Uses adb_command.
+* lib: Central API interface of the module. Uses all other sub-modules listed here and evaluates their return values / potential errors.
+* logging: Configuration for the logging mechanism. Used at the initialization of the module.
+* restore: Counterpart to `backup`, restores android backups to the device. Used adb_command.
+
 ## Dependencies
-* [clap](https://github.com/kbknapp/clap-rs)
-* [failure](https://github.com/withoutboats/failure)
-* [fern](https://github.com/daboross/fern)
-* [rusqlite](https://github.com/jgallagher/rusqlite)
+* [clap](https://github.com/kbknapp/clap-rs): Used for specifying and handling all command line parameters.
+* [failure](https://github.com/withoutboats/failure): 
+* [fern](https://github.com/daboross/fern): A logging framework which we have configured to log to a file when being used as a dependency of another rust project and to the console (stdout) when being invoked from our cli tool.
+* [rusqlite](https://github.com/jgallagher/rusqlite): Rustqlite offers bindings for SQLite (with an instance of a native SQLite client already bundled within). We use it to store complete backups (and in the future single files) in a SQLite database for easier access and centralized safekeeping of all data. 
+
 # Tests & CI
 Especially a backup suite have to to be as reliable as possible. A high test coverage is essential to proof the quality of the code. With this mindset we started developing `adbackup`, put on Travis (Linux & macOS) and Appveyour (Windows) for continuous integration to build the program and to execute our tests on every commit.  
 The main idea was it to split our tests into three different categories: 
