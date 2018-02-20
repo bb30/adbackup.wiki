@@ -18,7 +18,7 @@ This project was develop by [Julian Raufelder](https://www.github.com/SailReal) 
 
 This repository aims to provide a cross-plattform backup solution for android phones with a small (and in the future hopefully growing) but robust set of features for the rust community. Meanwhile, the goal of this wiki page is to provide insight into the design thoughts, the development process and the difficulties we were having along the way.
 
-A packaged version of this code can be found on [crates.io](https://crates.io/crates/adbackup).
+A packaged version of this code can be found on [![Crates.io](https://img.shields.io/crates/v/adbackup.svg)](https://crates.io/crates/adbackup).
 
 # Project Idea
 # Design / Structure
@@ -42,6 +42,7 @@ It is realy sad that it is not possible with this setting, to execute all adback
 We decided to write unit tests for functions, where no emulator is involved or where we can mock the response/data from the device. For all other tests that depend on an android devices, we created an issue to periodically check, if Travis and Appveyor will fix the limitations and as soon as that happens, we will tighten up the missing tests: https://github.com/DonatJR/adbackup/issues/20
 
 # Deployment
+`adbackup` is available on [crates.io](https://crates.io/crates/adbackup) and as soon as we have an first release version [1.0.0](https://github.com/DonatJR/adbackup/milestone/2), we will host the binaries for each version and operation system in this repository on github: [releases](https://github.com/DonatJR/adbackup/releases)
 
 # Difficulties and Limitations
 ## General
