@@ -5,4 +5,5 @@
 * [Tests & CI](#tests--ci)
 * [Deployment](#deployment)
 * [Difficulties and Limitations](#difficulties-and-limitations)
-* [Conclusion](#conclusion)
+* [Review](#review)
+* [Outlook](#outlook)
