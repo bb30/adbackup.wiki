@@ -1,7 +1,6 @@
-# Structure (FIXME remove subpoints from structure once done)
+# Structure
 * [Abstract](#abstract)
 * [Project Idea](#project-idea)
-  * alternativen erwähnen -> warum trotzdem selbst geschrieben
 * [Design / Structure](#design--structure)
 * [Tests & CI](#tests--ci)
 * [Deployment](#deployment)
@@ -13,7 +12,7 @@ This project was develop by [Julian Raufelder](https://www.github.com/SailReal) 
 
 This repository aims to provide a cross-plattform backup solution for android phones with a small (and in the future hopefully growing) but robust set of features for the rust community. Meanwhile, the goal of this wiki page is to provide insight into the design thoughts, the development process and the difficulties we were having along the way.
 
-A packaged version of this code can be found on [crates.io](https://crates.io/crates/adbackup).
+A packaged version of this code can be found on [![Crates.io](https://crates.io/crates/adbackup). More information about the usage can be found in the [readme](https://github.com/DonatJR/adbackup/blob/master/README.md).
 
 # Project Idea
 The main reason why we started developing `adbackup` is, that we are using android phones and really like to backing up our stuff but in the android area, we didn't find any tool, that fits our requirements:
@@ -76,4 +75,14 @@ On its own, the first issue would be bad enough, but combined with the second, m
 
 We intend to run this branch in parallel with `develop` and host all as of yet unstable features / code snippets on or under it.
 
-# Conclusion
+# Review
+The development process was fun and insightful and provided us with a lot of experience of both rust and the design of a library / crate. The latter is especially true, as we invested a lot of time into thinking about our technical design & its implementation and into the research required for arriving at a (hopefully) sound result.
+
+There were a few struggles with the rust compiler as it is so, so strict about allowing just about anything, but we still see this as a good thing as it always results in a better product in the end.
+
+The fact there is such a big setup process required to use `adbackup` is something we don't like at all but which cannot be helped in the current android ecosystem. We will try to improve this or find workarounds to get users started even faster.
+
+# Outlook
+Incremental backups have a high priority for us and we hope to get them working really soon. We intend to actively work with the rust community (mainly the ring and tar-rs crates) to get the respective requirements for this to work and would of course also appreciate any involvment of the community on `adbackup` (pointing out issues, suggest new features, ...).
+
+Also, we do want to develop a GUI at some point and maybe assess a few different rust GUI crates / libraries while we are at it.
